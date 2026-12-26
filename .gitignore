@@ -1,0 +1,13 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+logs/
+demo_saida/
+.env
+.vscode/
+frontend/node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo
