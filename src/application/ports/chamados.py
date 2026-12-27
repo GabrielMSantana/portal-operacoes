@@ -1,0 +1,33 @@
+from datetime import datetime
+from typing import Any, Protocol
+
+Linha = dict[str, Any]
+
+
+class CatalogoRepository(Protocol):
+    """Um catálogo simples dos chamados: áreas, plataformas ou tipos de solicitação."""
+
+    def listar(self) -> list[Linha]: ...
+
+    def buscar(self, item_id: int) -> Linha | None: ...
+
+    def criar(self, valores: dict[str, str]) -> int: ...
+
+    def atualizar(self, item_id: int, valores: dict[str, str]) -> bool: ...
+
+    def excluir(self, item_id: int) -> bool: ...
+
+
+class ChamadosRepository(Protocol):
+    def listar(self, cpf_solicitante: str | None) -> list[Linha]:
+        """None lista todos (visão de gestão)."""
+
+    def buscar(self, chamado_id: int) -> Linha | None: ...
+
+    def criar(self, dados: Linha, agora: datetime) -> int: ...
+
+    def atualizar(self, chamado_id: int, campos: dict[str, str], agora: datetime) -> bool: ...
+
+    def buscar_evidencia(self, chamado_id: int) -> Linha | None: ...
+
+    def excluir(self, chamado_id: int) -> bool: ...
