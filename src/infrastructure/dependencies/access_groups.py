@@ -1,0 +1,47 @@
+"""Quem acessa cada módulo. O backend decide; o menu do frontend só acompanha."""
+
+ADMIN_GROUPS = (
+    "ADMINISTRADORES DE SISTEMA",
+    "DESENVOLVIMENTO",
+)
+
+USERS_GROUPS = (
+    *ADMIN_GROUPS,
+    "DIGITAL",
+    "GESTAO OPERACIONAL",
+    "COORDENACAO OPERACIONAL",
+    "SEGURANCA INFRAESTRUTURA",
+    "MARKETING",
+    "PLANEJAMENTO MIS DADOS",
+    "RH",
+    "ADMINISTRATIVO",
+    "CONTROL DESK",
+    "CRM",
+    "DIRETORIA",
+    "GERENCIA",
+    "FINANCEIRO",
+    "JURIDICO",
+    "QUALIDADE",
+)
+
+AGENDA_GROUPS = (
+    *ADMIN_GROUPS,
+    "DIRETORIA",
+    "GERENCIA",
+    "COORDENACAO OPERACIONAL",
+)
+
+EMAIL_DASHBOARD_GROUPS = (
+    *ADMIN_GROUPS,
+    "DIGITAL",
+    "PLANEJAMENTO MIS DADOS",
+    "DIRETORIA",
+    "GERENCIA",
+)
+
+FILES_GROUPS = (
+    *ADMIN_GROUPS,
+    "DIGITAL",
+    "PLANEJAMENTO MIS DADOS",
+    "CRM",
+)
