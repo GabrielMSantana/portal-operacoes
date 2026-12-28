@@ -1,0 +1,177 @@
+.kpi-card {
+  padding: 16px;
+  min-height: 96px;
+  display: grid;
+  align-content: space-between;
+  gap: 8px;
+}
+
+.kpi-card__body {
+  display: grid;
+  gap: 2px;
+}
+
+.kpi-card__value {
+  font-size: clamp(1.6rem, 2vw, 2rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-card--success {
+  border-top: 2px solid var(--success);
+}
+
+.kpi-card--warning {
+  border-top: 2px solid var(--warning);
+}
+
+.kpi-card--accent {
+  border-top: 2px solid var(--accent-text);
+}
+
+.kpi-card--danger {
+  border-top: 2px solid var(--danger);
+}
+
+.dashboard-refreshing {
+  opacity: 0.78;
+  transition: opacity 140ms ease;
+}
+
+.chart-card,
+.data-table {
+  padding: 16px;
+}
+
+.chart-card__body {
+  display: grid;
+  gap: 12px;
+}
+
+.chart-surface {
+  display: grid;
+  gap: 12px;
+  position: relative;
+}
+
+.line-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.line-chart__area {
+  fill: rgb(var(--accent-rgb) / 12%);
+}
+
+.line-chart__line {
+  fill: none;
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.line-chart__point-hitbox {
+  fill: transparent;
+}
+
+.line-chart__point {
+  fill: var(--bg-panel);
+  stroke-width: 3;
+  transition: filter 120ms ease, stroke-width 120ms ease;
+}
+
+.line-chart__point:hover {
+  stroke-width: 4;
+  filter: drop-shadow(0 0 8px rgba(31, 94, 255, 0.35));
+}
+
+.chart-tooltip {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 18px));
+  pointer-events: none;
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 12px;
+  background: rgba(7, 16, 28, 0.94);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.28);
+  color: #f8fafc;
+  font-size: 12px;
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.chart-tooltip strong {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.chart-tooltip span {
+  color: rgba(226, 232, 240, 0.86);
+}
+
+.chart-axis {
+  position: relative;
+  height: 16px;
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.chart-axis > span {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.panel > .panel__header + *,
+.surface-card > .section-header + * {
+  margin-top: 10px;
+}
+
+.panel__header:has(.panel__description) {
+  margin-bottom: 6px;
+}
+
+.chart-export-card {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  min-height: 120px;
+}
+
+.chart-export-card p {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.bar-chart {
+  display: grid;
+  gap: 12px;
+}
+
+.bar-chart__row {
+  display: grid;
+  gap: 8px;
+}
+
+.bar-chart__label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.bar-chart__track {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.bar-chart__fill {
+  height: 100%;
+  border-radius: 999px;
+}

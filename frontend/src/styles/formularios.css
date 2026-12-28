@@ -1,0 +1,248 @@
+.eyebrow {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--text-primary);
+}
+
+.panel__description,
+.page-header__description,
+.muted,
+.command-item p {
+  margin: 8px 0 0;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.panel__header,
+.section-header,
+.chart-card__header,
+.data-table__toolbar,
+.data-table__footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.chart-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+.toolbar > .button,
+.toolbar > .button--secondary,
+.toolbar > .button--danger {
+  flex-shrink: 0;
+  min-height: 44px;
+  align-self: flex-end;
+}
+
+.inline-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: end;
+  margin-bottom: 16px;
+}
+
+.inline-form > .field {
+  min-width: 0;
+}
+
+.inline-form > .button,
+.inline-form > .button--secondary,
+.inline-form > .button--danger {
+  min-height: 44px;
+  align-self: end;
+}
+
+.inline-form--file input[type="file"] {
+  min-height: 48px;
+  padding: 10px 12px;
+}
+
+.inline-form + .alert,
+.inline-form + .empty-state,
+.inline-form + .info-grid {
+  margin-top: 8px;
+}
+
+.alert + .info-grid,
+.alert + .empty-state {
+  margin-top: 14px;
+}
+
+.filter-grid,
+.analytics-grid,
+.kpi-grid,
+.info-grid,
+.form-grid {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.filter-grid > *,
+.kpi-grid > *,
+.info-grid > * {
+  grid-column: span 4;
+}
+
+.kpi-grid > * {
+  grid-column: span 3;
+}
+
+.filter-panel .filter-grid > .button {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+.analytics-grid > * {
+  grid-column: span 4;
+}
+
+.analytics-grid--three > * {
+  grid-column: span 4;
+}
+
+.form-grid > * {
+  grid-column: span 12;
+}
+
+.form-grid--two > * {
+  grid-column: span 6;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+fieldset.field {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.field legend {
+  margin-bottom: 8px;
+  padding: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.field--full {
+  grid-column: 1 / -1;
+}
+
+.field--grow {
+  flex: 1;
+}
+
+.field input,
+.field select,
+.field textarea,
+.data-table__search {
+  width: 100%;
+  min-height: 40px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--text-primary);
+  transition: border-color 120ms ease, background 120ms ease, box-shadow 120ms ease;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus,
+.data-table__search:focus {
+  border-color: rgb(var(--accent-rgb) / 32%);
+  box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / 8%);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.field select option,
+.field select optgroup {
+  color: #e5eefc;
+  background: #132235;
+}
+
+.field input::placeholder,
+.field textarea::placeholder,
+.data-table__search::placeholder {
+  color: var(--text-muted);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 8px 14px;
+  border: 1px solid rgb(var(--accent-rgb) / 16%);
+  border-radius: var(--radius-md);
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  transition: transform 120ms ease, border-color 120ms ease, filter 120ms ease, background 120ms ease;
+}
+
+.button:hover:not(:disabled) {
+  border-color: rgb(var(--accent-rgb) / 42%);
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+.button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.button--secondary {
+  background: var(--bg-accent-soft);
+  color: var(--accent-text);
+  border-color: rgb(var(--accent-rgb) / 24%);
+}
+
+.button--ghost-neutral {
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+.button--danger {
+  background: var(--bg-danger-soft);
+  color: #ffb3b3;
+  border-color: rgba(217, 72, 72, 0.28);
+}
+
+.text-link {
+  color: var(--accent-text);
+  font-weight: 600;
+}
