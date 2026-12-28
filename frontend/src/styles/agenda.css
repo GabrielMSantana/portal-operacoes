@@ -1,0 +1,76 @@
+/* A agenda usa utilitários do Tailwind; estas variáveis viram as cores do tema (bg-card, text-primary...). */
+@theme inline {
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --color-background: oklch(0.18 0.03 260);
+  --color-foreground: oklch(0.97 0.01 250);
+  --color-card: oklch(0.22 0.035 260);
+  --color-primary: oklch(0.75 0.13 250);
+  --color-accent: var(--accent);
+  --color-secondary: oklch(0.27 0.04 260);
+  --color-muted: oklch(0.25 0.035 260);
+  --color-muted-foreground: oklch(0.75 0.02 255);
+  --color-border: oklch(0.34 0.04 260);
+  --color-input: oklch(0.27 0.04 260);
+}
+
+@layer components {
+  @keyframes agenda-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes agenda-pop-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.98);
+    }
+  }
+
+  @keyframes agenda-list-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+
+  .agenda-fade-in {
+    animation: agenda-fade-in 160ms ease-out;
+  }
+
+  .agenda-pop-in {
+    animation: agenda-pop-in 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .agenda-list-in {
+    animation: agenda-list-in 180ms ease-out;
+  }
+
+  .agenda-pressable {
+    transition:
+      transform 140ms ease,
+      border-color 140ms ease,
+      background-color 140ms ease,
+      box-shadow 140ms ease;
+  }
+
+  .agenda-pressable:active {
+    transform: scale(0.98);
+  }
+
+  .rich-text-content :is(p, div) {
+    margin: 0 0 0.45rem;
+  }
+
+  .rich-text-content :is(p, div):last-child {
+    margin-bottom: 0;
+  }
+
+  .rich-text-content :is(ul, ol) {
+    margin: 0.35rem 0 0.45rem 1.25rem;
+    padding: 0;
+  }
+}

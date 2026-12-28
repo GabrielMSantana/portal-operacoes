@@ -1,0 +1,16 @@
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "./base.css" layer(base);
+@import "./navegacao.css" layer(components);
+@import "./layout.css" layer(components);
+@import "./formularios.css" layer(components);
+@import "./indicadores.css" layer(components);
+@import "./dialogos.css" layer(components);
+@import "./tabelas.css" layer(components);
+@import "./auth.css" layer(components);
+@import "./paginas.css" layer(components);
+@import "./chamados.css" layer(components);
+@import "../features/agenda/documento.css" layer(components);
+@import "./agenda.css";
+@import "tailwindcss/utilities.css" layer(utilities);

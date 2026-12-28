@@ -1,0 +1,357 @@
+.chamados-list {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.chamado-card {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.024) 0%, rgba(255, 255, 255, 0.015) 100%);
+  color: var(--text-primary);
+  text-align: left;
+  transition: border-color 140ms ease, background 140ms ease, transform 140ms ease, box-shadow 140ms ease;
+}
+
+.chamado-card:hover,
+.chamado-card--active {
+  border-color: rgb(var(--accent-rgb) / 28%);
+  background:
+    linear-gradient(180deg, rgb(var(--accent-rgb) / 7%) 0%, rgba(255, 255, 255, 0.02) 100%);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.16);
+  transform: translateY(-1px);
+}
+
+.chamado-card__top,
+.chamado-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.chamado-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.chamado-card__title {
+  font-size: 16px;
+  line-height: 1.25;
+  margin: 0;
+  flex: 1 1 220px;
+}
+
+.chamado-card__description {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.chamado-card__meta span {
+  color: var(--text-secondary);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .chamado-card {
+    padding: 15px;
+  }
+
+  .chamado-card__title {
+    font-size: 16px;
+  }
+
+  .chamado-card__description,
+  .chamado-card__meta span,
+  .muted {
+    font-size: 13px;
+  }
+}
+
+.chamados-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(300px, 1fr);
+  gap: 20px;
+  background:
+    radial-gradient(circle at top right, rgb(var(--accent-rgb) / 14%), transparent 36%),
+    linear-gradient(180deg, #111827 0%, #0f172a 100%);
+}
+
+.chamados-hero__intro {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+}
+
+.chamados-hero__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.chamados-hero h1 {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1;
+}
+
+.chamados-resumo,
+.chamados-panel {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  background: rgb(255 255 255 / 2%);
+}
+
+.chamados-resumo__header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.chamados-resumo h2 {
+  margin: 6px 0 0;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+.chamados-resumo__meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.chamados-resumo__meta dt,
+.chamados-complementares dt {
+  margin-bottom: 4px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.chamados-resumo__meta dd,
+.chamados-complementares dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.chamados-resumo__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chamados-list {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chamado-card__meta {
+  justify-content: flex-start;
+  gap: 4px 16px;
+}
+
+.chamado-card__meta span {
+  white-space: normal;
+}
+
+.chamados-detalhe {
+  display: grid;
+  gap: 16px;
+}
+
+.chamados-detalhe--atendimento {
+  grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr);
+  align-items: start;
+}
+
+.chamados-detalhe__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 8px 0 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.chamados-descricao {
+  margin: 0;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.chamados-complementares {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-strong);
+  font-size: 13px;
+}
+
+.chamados-timeline {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chamados-timeline__item {
+  position: relative;
+  padding-left: 26px;
+}
+
+.chamados-timeline__item::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-text);
+}
+
+.chamados-timeline__item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 20px;
+  bottom: -18px;
+  left: 6px;
+  width: 1px;
+  background: rgb(255 255 255 / 12%);
+}
+
+.chamados-timeline__heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.chamados-timeline__item p {
+  margin: 4px 0 0;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.chamados-evidencia__imagem {
+  max-width: 100%;
+  border-radius: var(--radius-md);
+}
+
+.chamados-evidencia__arquivo {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.etapas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.etapas__item {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.etapas__item--feita {
+  border-color: var(--success);
+  color: var(--text-primary);
+}
+
+.etapas__item--atual {
+  border-color: var(--accent-text);
+  color: var(--text-primary);
+}
+
+.complemento,
+.escolha {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+}
+
+.escolha {
+  padding: 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+}
+
+.escolha legend {
+  padding: 0 6px;
+  font-weight: 600;
+}
+
+.escolha .field-hint {
+  min-height: 0;
+  margin: 0;
+}
+
+.escolha__opcoes {
+  display: flex;
+  gap: 10px;
+}
+
+.escolha__opcao {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+}
+
+.escolha__opcao--ativa {
+  border-color: var(--accent-text);
+  background: var(--bg-accent-soft);
+}
+
+.lista-field__row {
+  display: flex;
+}
+
+@media (max-width: 900px) {
+  .chamados-hero,
+  .chamados-detalhe--atendimento {
+    grid-template-columns: 1fr;
+  }
+}
