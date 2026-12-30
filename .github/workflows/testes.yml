@@ -1,0 +1,59 @@
+name: Testes
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependências
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y unixodbc-dev
+          pip install -r requirements-dev.txt
+
+      - name: Conferir padrão do código (ruff)
+        run: ruff check .
+
+      - name: Rodar testes
+        run: pytest
+
+      - name: Verificar a demo
+        run: python main.py demo --verificar
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Conferir padrão do código (eslint)
+        run: npm run lint
+
+      - name: Compilar
+        run: npm run build
+
+      - name: Rodar testes
+        run: npm test
