@@ -1,0 +1,193 @@
+/* Papel da ata e do relatório: usado na prévia e embutido no HTML que vira PDF. */
+.documento {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 186mm;
+  margin: 0 auto;
+  padding: 10mm;
+  background: #fff;
+  color: #0f172a;
+  font: 13px/1.6 Arial, Helvetica, sans-serif;
+  box-shadow: 0 24px 60px rgb(2 6 23 / 45%);
+  overflow-wrap: anywhere;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.documento * {
+  box-sizing: border-box;
+}
+
+.documento p {
+  margin: 0;
+}
+
+.documento header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 18px;
+  border-bottom: 2px solid #0f172a;
+  color: #475569;
+}
+
+.documento .documento__marca,
+.documento h2 {
+  color: #1d4ed8;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.documento h1 {
+  margin: 8px 0 4px;
+  color: #0f172a;
+  font-size: 24px;
+  line-height: 1.1;
+}
+
+.documento__dados {
+  font-size: 11px;
+  text-align: right;
+}
+
+.documento section {
+  margin-top: 20px;
+}
+
+.documento h2 {
+  margin: 0 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #cbd5e1;
+  break-after: avoid;
+}
+
+.documento dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 20px;
+  margin: 0;
+}
+
+.documento dt {
+  color: #475569;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.documento dd {
+  margin: 2px 0 0;
+  font-weight: 700;
+}
+
+.documento .documento__caixas {
+  gap: 8px;
+}
+
+.documento .documento__caixas--filtros {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.documento .documento__caixas--metricas {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin-bottom: 10px;
+}
+
+.documento__caixas > div {
+  padding: 8px 10px;
+  border: 1px solid #d9e2ee;
+  border-radius: 8px;
+}
+
+.documento__caixas--metricas dd {
+  font-size: 18px;
+}
+
+.documento__participantes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.documento table {
+  width: 100%;
+  border: 1px solid #d9e2ee;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+
+.documento th {
+  padding: 8px;
+  background: #eef3f8;
+  color: #475569;
+  font-size: 10px;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.documento td {
+  padding: 8px;
+  border-top: 1px solid #d9e2ee;
+  vertical-align: top;
+  white-space: pre-line;
+}
+
+.documento tr {
+  break-inside: avoid;
+}
+
+.documento ul,
+.documento ol {
+  margin: 6px 0;
+  padding-left: 20px;
+}
+
+.documento ul {
+  list-style: disc;
+}
+
+.documento ol {
+  list-style: decimal;
+}
+
+.documento .rich-text-content :is(p, div) {
+  margin: 0 0 6px;
+}
+
+.documento__status {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e0f2fe;
+  color: #075985;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.documento__status--realizada {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.documento__status--cancelada {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.documento__status--reagendada {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.documento footer {
+  margin-top: 24px;
+  padding-top: 10px;
+  border-top: 1px solid #d9e2ee;
+  color: #475569;
+  font-size: 10px;
+  text-align: center;
+}
